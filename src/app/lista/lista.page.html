@@ -1,13 +1,53 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>lista</ion-title>
+<ion-header class="ion-no-border sticky-header">
+  <ion-toolbar class="solid-bg">
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center h3 text-gradient">A Minha Biblioteca</ion-title>
+    <!-- Add a dummy end slot for title centering -->
+    <ion-buttons slot="end">
+      <div style="width: 48px"></div>
+    </ion-buttons>
+  </ion-toolbar>
+  
+  <ion-toolbar class="solid-bg segment-toolbar">
+    <ion-segment [value]="categoriaSelecionada" (ionChange)="mudarCategoria($event)" scrollable color="primary">
+      <ion-segment-button *ngFor="let cat of categorias" [value]="cat">
+        <ion-label class="small-text">{{ cat }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+
+  <ion-toolbar class="solid-bg search-toolbar">
+    <ion-searchbar placeholder="Pesquisar por título ou autor..." [(ngModel)]="termoPesquisa" animated="true" color="light" class="custom-searchbar"></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">lista</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding page-bg fade-in">
+  <ion-list class="library-list">
+    <ion-item *ngFor="let livro of livrosFiltrados" (click)="abrirDetalhes(livro)" detail="true" button lines="none" class="book-card soft-shadow hover-scale">
+      <ion-thumbnail slot="start" class="book-thumbnail">
+        <img [src]="livro.imagemCapa" alt="Capa do Livro">
+      </ion-thumbnail>
+      <ion-label class="book-info">
+        <h2 class="book-title h3">{{ livro.titulo }}</h2>
+        <p class="book-author small-text">{{ livro.autor }}</p>
+      </ion-label>
+      
+      <ion-badge slot="end" [color]="livro.estado === 'lido' ? 'primary' : 'medium'" class="status-badge">
+        {{ livro.estado | titlecase }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+  
+  <div *ngIf="livrosFiltrados.length === 0" class="ion-text-center ion-padding-top empty-state">
+    <ion-icon name="book-outline" class="empty-icon"></ion-icon>
+    <p class="body-text">Nenhum livro encontrado nesta categoria.</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="hover-scale">
+    <ion-fab-button color="primary" routerLink="/novo-livro">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

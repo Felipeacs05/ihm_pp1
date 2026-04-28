@@ -1,3 +1,52 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-split-pane contentId="main-content">
+    
+    <!-- Menu Lateral (Sidemenu) -->
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-header class="ion-no-border">
+        <ion-toolbar color="primary" class="gradient-bg">
+          <ion-title>Navegação</ion-title>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="page-bg">
+        <ion-list lines="none" class="ion-padding-top">
+          <ion-menu-toggle auto-hide="false">
+            <ion-item routerLink="/home" routerDirection="root" detail="false" class="menu-item">
+              <ion-icon slot="start" name="person-outline" color="primary"></ion-icon>
+              <ion-label>Autor do Projeto</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item routerLink="/lista" routerDirection="root" detail="false" class="menu-item">
+              <ion-icon slot="start" name="library-outline" color="secondary"></ion-icon>
+              <ion-label>A Minha Biblioteca</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item routerLink="/estatisticas" routerDirection="root" detail="false" class="menu-item">
+              <ion-icon slot="start" name="pie-chart-outline" color="tertiary"></ion-icon>
+              <ion-label>Estatísticas</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+      
+      <!-- Footer do Menu com botão de Ajuda -->
+      <ion-footer class="ion-no-border">
+        <ion-toolbar class="page-bg">
+          <ion-button expand="block" fill="clear" color="medium" (click)="mostrarAjuda()">
+            <ion-icon slot="start" name="information-circle-outline"></ion-icon>
+            Ajuda & Como Usar
+          </ion-button>
+        </ion-toolbar>
+      </ion-footer>
+    </ion-menu>
+
+    <!-- Onde as páginas são carregadas -->
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+    
+  </ion-split-pane>
 </ion-app>

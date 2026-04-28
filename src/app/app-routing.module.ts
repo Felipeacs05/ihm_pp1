@@ -18,6 +18,14 @@ const routes: Routes = [
     path: 'detalhe',
     loadChildren: () => import('./detalhe/detalhe.module').then( m => m.DetalhePageModule)
   },
+  {
+    path: 'estatisticas',
+    loadChildren: () => import('./estatisticas/estatisticas.module').then( m => m.EstatisticasPageModule)
+  },
+  {
+    path: 'novo-livro',
+    loadChildren: () => import('./novo-livro/novo-livro.module').then( m => m.NovoLivroPageModule)
+  },
 
 ];
 

@@ -1,13 +1,62 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>detalhe</ion-title>
+<ion-header class="ion-no-border sticky-header">
+  <ion-toolbar class="solid-bg">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista" text="Voltar" color="primary"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center h3 text-gradient">Detalhes</ion-title>
+    <!-- Dummy end slot for title centering -->
+    <ion-buttons slot="end">
+      <div style="width: 70px"></div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">detalhe</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content *ngIf="livro" class="page-bg ion-padding fade-in">
+  <div class="capa-container ion-text-center soft-shadow">
+    <img [src]="livro.imagemCapa" alt="Capa do livro {{ livro.titulo }}" class="capa-livro"/>
+    <h1 class="titulo h1 text-gradient">{{ livro.titulo }}</h1>
+    <p class="autor small-text">por {{ livro.autor }} &bull; {{ livro.ano }}</p>
+    
+    <div class="chip-container">
+      <ion-chip [color]="livro.estado === 'lido' ? 'primary' : 'medium'" (click)="alternarEstado()" class="interactive-chip hover-scale">
+        <ion-icon [name]="livro.estado === 'lido' ? 'checkmark-circle' : 'time'"></ion-icon>
+        <ion-label>{{ livro.estado | titlecase }}</ion-label>
+      </ion-chip>
+      <ion-chip color="tertiary" class="genre-chip">
+        <ion-label>{{ livro.genero }}</ion-label>
+      </ion-chip>
+    </div>
+  </div>
+
+  <ion-card class="glass-panel modern-card soft-shadow hover-scale">
+    <ion-card-header>
+      <ion-card-subtitle class="ion-text-center card-subtitle-modern">A MINHA AVALIAÇÃO</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content class="ion-text-center star-container">
+      <ion-button fill="clear" *ngFor="let estrela of estrelas" (click)="avaliar(estrela)" class="star-btn">
+        <ion-icon 
+          slot="icon-only" 
+          [name]="estrela <= livro.avaliacao ? 'star' : 'star-outline'"
+          [color]="estrela <= livro.avaliacao ? 'primary' : 'medium'"
+          class="icone-estrela hover-scale"
+          [class.active]="estrela <= livro.avaliacao">
+        </ion-icon>
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="glass-panel modern-card soft-shadow hover-scale">
+    <ion-card-content>
+      <h2 class="seccao-titulo h2 text-gradient">Sinopse</h2>
+      <p class="texto-corrido body-text">{{ livro.sinopse }}</p>
+
+      <div *ngIf="livro.citacao" class="citacao-destaque soft-shadow">
+        <ion-icon name="quote" class="quote-icon"></ion-icon>
+        <p class="citacao-texto body-text"><i>"{{ livro.citacao }}"</i></p>
+      </div>
+
+      <h2 class="seccao-titulo ion-margin-top h2 text-gradient">A Minha Opinião</h2>
+      <p class="texto-corrido body-text">{{ livro.opiniao }}</p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

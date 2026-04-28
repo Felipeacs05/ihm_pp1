@@ -1,0 +1,69 @@
+<ion-header class="ion-no-border sticky-header">
+  <ion-toolbar class="solid-bg">
+    <ion-buttons slot="start">
+      <ion-menu-button color="primary"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center h3 text-gradient">As Minhas Estatísticas</ion-title>
+    <ion-buttons slot="end">
+      <div style="width: 48px"></div>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-bg ion-padding fade-in">
+  
+  <div class="stats-header ion-text-center ion-margin-bottom">
+    <h2 class="h2 text-gradient">Resumo de Leitura</h2>
+    <p class="body-text">Acompanhe o seu progresso literário.</p>
+  </div>
+
+  <ion-card class="glass-panel modern-card soft-shadow summary-card hover-scale">
+    <ion-card-content class="ion-text-center">
+      <div class="progress-circle">
+        <svg viewBox="0 0 36 36" class="circular-chart primary">
+          <path class="circle-bg"
+            d="M18 2.0845
+              a 15.9155 15.9155 0 0 1 0 31.831
+              a 15.9155 15.9155 0 0 1 0 -31.831"
+          />
+          <path class="circle"
+            [attr.stroke-dasharray]="(progressoLeitura * 100) + ', 100'"
+            d="M18 2.0845
+              a 15.9155 15.9155 0 0 1 0 31.831
+              a 15.9155 15.9155 0 0 1 0 -31.831"
+          />
+          <text x="18" y="20.35" class="percentage">{{ totalLivros }}</text>
+        </svg>
+        <div class="circle-label small-text">Livros na Biblioteca</div>
+      </div>
+
+      <ion-row class="stats-row ion-margin-top">
+        <ion-col>
+          <div class="stat-box success hover-scale">
+            <h2 class="h2">{{ livrosLidos }}</h2>
+            <p class="small-text">Lidos</p>
+          </div>
+        </ion-col>
+        <ion-col>
+          <div class="stat-box warning hover-scale">
+            <h2 class="h2">{{ livrosPorLer }}</h2>
+            <p class="small-text">Por Ler</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-card-content>
+  </ion-card>
+
+  <h2 class="seccao-titulo ion-margin-top h3 text-gradient">Géneros Favoritos</h2>
+  
+  <ion-list class="library-list">
+    <ion-item *ngFor="let genero of generosFavoritos" lines="none" class="glass-panel modern-card soft-shadow genre-item hover-scale">
+      <ion-icon [name]="'bookmark'" slot="start" [color]="genero.cor" class="genre-icon"></ion-icon>
+      <ion-label>
+        <h3 class="h3">{{ genero.nome }}</h3>
+      </ion-label>
+      <ion-badge slot="end" [color]="genero.cor" class="status-badge">{{ genero.quantidade }}</ion-badge>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

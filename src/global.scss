@@ -1,12 +1,7 @@
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * Put style rules here that you want to apply globally.
  */
 
 /* Core CSS required for Ionic components to work properly */
@@ -18,20 +13,96 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Optional CSS utils */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* Ionic Dark Mode */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/*
+ * Custom Global Styles & Utilities
+ * -------------------------------------------
+ */
+body {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ion-font-family: 'Geist', sans-serif;
+}
+
+/* TYPOGRAPHY */
+h1, .h1 { font-size: clamp(1.875rem, 5vw, 2.25rem); font-weight: 700; line-height: 1.2; }
+h2, .h2 { font-size: clamp(1.5rem, 4vw, 1.875rem); font-weight: 700; line-height: 1.3; }
+h3, .h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 600; line-height: 1.4; }
+.body-text { font-size: clamp(0.875rem, 2vw, 1rem); font-weight: 400; line-height: 1.5; }
+.small-text { font-size: clamp(0.75rem, 1.5vw, 0.875rem); font-weight: 400; line-height: 1.5; }
+
+/* Text Gradient Utility */
+.text-gradient {
+  background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-tertiary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+/* ANIMATIONS & EFFECTS */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hover-scale {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(var(--ion-color-light-rgb), 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--ion-color-medium-rgb), 0.1);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 300ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    background: rgba(var(--ion-color-dark-rgb), 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* Soft shadow utility */
+.soft-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  .soft-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Alertas globais */
+.help-alert {
+  .alert-message {
+    white-space: pre-line !important;
+    text-align: left !important;
+  }
+}

@@ -1,20 +1,50 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blankkkkkk
+<ion-header class="ion-no-border sticky-header">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button color="light"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center h3">
+      Autor do Projeto
     </ion-title>
+    <ion-buttons slot="end">
+      <div style="width: 48px"></div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding fade-in">
+  <div class="content-wrapper">
+    <ion-card class="glass-panel modern-card soft-shadow hover-scale">
+      <ion-card-header class="ion-text-center">
+        <div class="avatar-container">
+          <ion-avatar class="autor-avatar">
+            <img alt="Foto do Autor Felipe" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+        </div>
+        <ion-card-title class="h2 text-gradient">Felipe Amorim do Carmo Silva</ion-card-title>
+        
+        <div class="info-chips">
+          <ion-chip color="secondary">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <ion-label>29 Ago 2005</ion-label>
+          </ion-chip>
+          <ion-chip color="tertiary">
+            <ion-icon name="location-outline"></ion-icon>
+            <ion-label>Feira de Santana, BA</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <ion-card-content>
+        <p class="ion-text-justify body-text">
+          Olá! Sou o Felipe Amorim, estudante de Engenharia de Computação em intercâmbio no IPVC-ESTG. 
+          Este é o meu projeto individual para a unidade curricular de IHM, focado no desenvolvimento de uma aplicação em Ionic para a gestão e avaliação de leituras.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button expand="block" shape="round" color="primary" routerLink="/lista" class="ion-margin-top action-button soft-shadow hover-scale">
+      Ver os Meus Livros <ion-icon slot="end" name="book-outline"></ion-icon>
+    </ion-button>
   </div>
 </ion-content>

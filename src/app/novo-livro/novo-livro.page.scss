@@ -1,0 +1,42 @@
+.page-bg {
+  --background: rgba(var(--ion-color-light-rgb), 0.5);
+}
+
+.modern-card {
+  border-radius: 20px;
+  margin: 0;
+}
+
+.transparent-list {
+  background: transparent;
+  
+  ion-item {
+    --background: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    
+    ion-input, ion-textarea, ion-select {
+      font-weight: 500;
+      color: var(--ion-color-dark);
+      margin-top: 5px;
+    }
+  }
+}
+
+.action-button {
+  height: 54px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.shadow-button {
+  box-shadow: 0 10px 20px -5px rgba(var(--ion-color-primary-rgb), 0.4);
+}
+
+.validation-note {
+  color: var(--ion-color-danger);
+  
+  p { margin: 5px 0; }
+  small { font-weight: 500; }
+}

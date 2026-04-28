@@ -1,2 +1,65 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/** Ionic CSS Variables **/
+:root {
+  /* =======================================================================
+     OS MEUS LIVROS - DESIGN SYSTEM TOKENS
+     ======================================================================= */
+  
+  /* --- LIGHT MODE (Default) --- */
+  --bg-background: oklch(0.98 0.001 240);
+  --text-foreground: oklch(0.2 0.01 240);
+  --primary: oklch(0.35 0.15 260);
+  --accent: oklch(0.65 0.18 30);
+  --secondary: oklch(0.9 0.02 240);
+  --muted: oklch(0.9 0.01 240);
+
+  /* --- IONIC FRAMEWORK OVERRIDES --- */
+  --ion-background-color: var(--bg-background);
+  --ion-text-color: var(--text-foreground);
+  --ion-color-primary: var(--primary);
+  --ion-color-secondary: var(--secondary);
+  --ion-color-tertiary: var(--accent);
+  --ion-color-light: var(--muted);
+
+  /* Approximate RGB values for Ionic's opacity functions (Ripple/Shadows) */
+  --ion-color-primary-rgb: 23, 33, 114;
+  --ion-color-secondary-rgb: 228, 229, 233;
+  --ion-color-tertiary-rgb: 212, 100, 50;
+}
+
+@media (prefers-color-scheme: dark) {
+  /*
+   * Dark Colors
+   * -------------------------------------------
+   */
+  body {
+    /* --- DARK MODE TOKENS --- */
+    --bg-background: oklch(0.15 0.01 240);
+    --text-foreground: oklch(0.95 0.01 240);
+    --primary: oklch(0.55 0.18 260);
+    --accent: oklch(0.75 0.22 30);
+    --secondary: oklch(0.3 0.02 240);
+    --muted: oklch(0.3 0.02 240);
+
+    /* --- IONIC FRAMEWORK OVERRIDES --- */
+    --ion-background-color: var(--bg-background);
+    --ion-text-color: var(--text-foreground);
+    --ion-color-primary: var(--primary);
+    --ion-color-secondary: var(--secondary);
+    --ion-color-tertiary: var(--accent);
+    --ion-color-light: var(--muted);
+    
+    /* Approximate RGB values for Ionic's opacity functions */
+    --ion-color-primary-rgb: 79, 93, 230;
+    --ion-color-secondary-rgb: 72, 73, 77;
+    --ion-color-tertiary-rgb: 235, 120, 60;
+    
+    /* Native Dark Mode overrides */
+    --ion-color-step-50: oklch(0.2 0.01 240);
+    --ion-color-step-100: oklch(0.25 0.01 240);
+    --ion-color-step-150: oklch(0.3 0.01 240);
+    --ion-color-step-200: oklch(0.35 0.01 240);
+    --ion-color-step-850: oklch(0.85 0.01 240);
+    --ion-color-step-900: oklch(0.9 0.01 240);
+    --ion-color-step-950: oklch(0.95 0.01 240);
+  }
+}
