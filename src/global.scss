@@ -106,3 +106,8 @@ h3, .h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 600; line-height:
     text-align: left !important;
   }
 }
+
+/* Espaçamento para a barra de navegação inferior */
+ion-content {
+  --padding-bottom: 70px;
+}
