@@ -18,7 +18,7 @@ export class LivroService {
       citacao: '"Guerra é paz. Liberdade é escravidão. Ignorância é força."',
       opiniao: 'Obra incrível e assustadoramente atual. O conceito de duplipensar é fascinante.',
       estado: 'lido',
-      imagemCapa: 'https://m.media-amazon.com/images/I/71kXa1lJsmL._AC_UF1000,1000_QL80_.jpg'
+      imagemCapa: 'assets/1984.jpg'
     },
     {
       id: 2,
@@ -31,7 +31,7 @@ export class LivroService {
       citacao: '"O dinheiro é o sistema de confiança mútua mais universal e eficiente que já foi criado."',
       opiniao: 'Muito informativo, mas denso em algumas partes.',
       estado: 'por ler',
-      imagemCapa: 'https://m.media-amazon.com/images/I/71uM1H0yZpL._AC_UF1000,1000_QL80_.jpg'
+      imagemCapa: 'assets/sapiens.jpg'
     }
   ];
 

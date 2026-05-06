@@ -47,7 +47,7 @@
   .book-title {
     font-weight: 700;
     font-size: 1.15rem;
-    color: var(--ion-color-dark);
+    color: black !important;
     margin-bottom: 4px;
     white-space: normal;
     display: -webkit-box;
@@ -58,7 +58,7 @@
 
   .book-author {
     font-size: 0.95rem;
-    color: var(--ion-color-medium);
+    color: black !important;
     font-weight: 500;
   }
 }
